@@ -12,13 +12,21 @@ const Footer = () => {
           {/* Brand */}
           <div>
             <h3 className="font-display text-2xl font-bold gradient-text mb-4">
-              LUXE
+              BHARATKART
             </h3>
-            <p className="text-muted-foreground text-sm mb-6">
-              Your premier destination for luxury shopping. 
-              Discover over 1000 premium products across 10 categories.
+            <p className="text-muted-foreground text-sm mb-4">
+              India's trusted online marketplace. Shop 1000+ authentic products from 
+              traditional sarees to modern electronics. Made in India, for India. 🇮🇳
             </p>
-            <div className="flex gap-4">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
+              <Phone className="h-4 w-4 text-primary" />
+              <span>1800-123-4567 (Toll Free)</span>
+            </div>
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <Mail className="h-4 w-4 text-primary" />
+              <span>support@bharatkart.in</span>
+            </div>
+            <div className="flex gap-4 mt-4">
               <Button variant="ghost" size="icon" className="hover:text-primary">
                 <Facebook className="h-5 w-5" />
               </Button>
@@ -38,7 +46,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {['About Us', 'Contact', 'FAQs', 'Shipping Info', 'Returns'].map((link) => (
+              {['About Us', 'Contact Us', 'FAQs', 'Shipping Policy', 'Return Policy', 'Track Order'].map((link) => (
                 <li key={link}>
                   <Link
                     to="/"
@@ -53,9 +61,9 @@ const Footer = () => {
 
           {/* Categories */}
           <div>
-            <h4 className="font-semibold mb-4">Categories</h4>
+            <h4 className="font-semibold mb-4">Popular Categories</h4>
             <ul className="space-y-2">
-              {['Electronics', 'Fashion', 'Home & Garden', 'Sports', 'Beauty'].map((cat) => (
+              {['Fashion & Sarees', 'Electronics', 'Home & Kitchen', 'Jewellery', 'Grocery & Gourmet'].map((cat) => (
                 <li key={cat}>
                   <Link
                     to="/"
@@ -72,7 +80,7 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold mb-4">Newsletter</h4>
             <p className="text-sm text-muted-foreground mb-4">
-              Subscribe to get special offers and updates.
+              Subscribe for exclusive offers and updates!
             </p>
             <div className="flex gap-2">
               <Input
@@ -84,6 +92,16 @@ const Footer = () => {
                 Subscribe
               </Button>
             </div>
+            <div className="mt-6">
+              <p className="text-sm font-medium mb-2">We Accept</p>
+              <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+                <span className="px-2 py-1 bg-secondary rounded">UPI</span>
+                <span className="px-2 py-1 bg-secondary rounded">Visa</span>
+                <span className="px-2 py-1 bg-secondary rounded">Mastercard</span>
+                <span className="px-2 py-1 bg-secondary rounded">RuPay</span>
+                <span className="px-2 py-1 bg-secondary rounded">COD</span>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -92,7 +110,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © 2024 LUXE. All rights reserved.
+            © 2024 BharatKart. All rights reserved. Made with ❤️ in India
           </p>
           <div className="flex gap-6 text-sm text-muted-foreground">
             <Link to="/" className="hover:text-primary transition-colors">
@@ -102,7 +120,7 @@ const Footer = () => {
               Terms of Service
             </Link>
             <Link to="/" className="hover:text-primary transition-colors">
-              Cookie Policy
+              Grievance Officer
             </Link>
           </div>
         </div>

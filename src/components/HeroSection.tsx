@@ -1,4 +1,4 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Sparkles, Truck, Shield, CreditCard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroBanner from '@/assets/hero-banner.jpg';
 
@@ -13,7 +13,7 @@ const HeroSection = ({ onShopNow }: HeroSectionProps) => {
       <div className="absolute inset-0">
         <img
           src={heroBanner}
-          alt="Luxury shopping experience"
+          alt="Premium Indian shopping experience"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent" />
@@ -26,19 +26,19 @@ const HeroSection = ({ onShopNow }: HeroSectionProps) => {
           <div className="flex items-center gap-2 mb-4">
             <Sparkles className="h-5 w-5 text-primary" />
             <span className="text-sm font-medium text-primary uppercase tracking-wider">
-              New Collection 2024
+              🇮🇳 Made in India Collection
             </span>
           </div>
 
           <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-            Discover
-            <span className="gradient-text block">Luxury</span>
-            Redefined
+            भारत का
+            <span className="gradient-text block">Premium</span>
+            Marketplace
           </h1>
 
           <p className="text-lg text-muted-foreground mb-8 max-w-md">
-            Explore our curated collection of 1000+ premium products. 
-            From fashion to electronics, find everything you desire.
+            Explore 1000+ authentic Indian products. From traditional sarees to modern electronics, 
+            discover quality at unbeatable prices.
           </p>
 
           <div className="flex flex-wrap gap-4">
@@ -68,8 +68,28 @@ const HeroSection = ({ onShopNow }: HeroSectionProps) => {
               <p className="text-sm text-muted-foreground">Categories</p>
             </div>
             <div>
-              <p className="text-3xl font-bold gradient-text">Free</p>
-              <p className="text-sm text-muted-foreground">Shipping</p>
+              <p className="text-3xl font-bold gradient-text">₹499</p>
+              <p className="text-sm text-muted-foreground">Free Delivery</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Trust Badges */}
+      <div className="absolute bottom-0 left-0 right-0 bg-card/90 backdrop-blur-sm border-t border-border">
+        <div className="container-custom py-4">
+          <div className="flex flex-wrap items-center justify-center gap-8 text-sm">
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Truck className="h-5 w-5 text-primary" />
+              <span>Free Delivery on ₹499+</span>
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <Shield className="h-5 w-5 text-primary" />
+              <span>100% Genuine Products</span>
+            </div>
+            <div className="flex items-center gap-2 text-muted-foreground">
+              <CreditCard className="h-5 w-5 text-primary" />
+              <span>Secure Payments (UPI/Cards)</span>
             </div>
           </div>
         </div>

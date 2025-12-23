@@ -4,6 +4,7 @@ import { useCart } from '@/context/CartContext';
 import { SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { formatPrice } from '@/data/products';
 
 const CartSidebar = () => {
   const { state, removeItem, updateQuantity, clearCart } = useCart();
@@ -25,6 +26,9 @@ const CartSidebar = () => {
     );
   }
 
+  const freeDeliveryThreshold = 499;
+  const remainingForFreeDelivery = freeDeliveryThreshold - state.total;
+
   return (
     <div className="flex flex-col h-full">
       <SheetHeader className="pb-4">
@@ -43,6 +47,25 @@ const CartSidebar = () => {
         </div>
       </SheetHeader>
 
+      {/* Free Delivery Progress */}
+      {remainingForFreeDelivery > 0 ? (
+        <div className="mb-4 p-3 bg-secondary/50 rounded-lg">
+          <p className="text-sm text-muted-foreground">
+            Add <span className="text-primary font-semibold">{formatPrice(remainingForFreeDelivery)}</span> more for FREE Delivery!
+          </p>
+          <div className="mt-2 h-2 bg-muted rounded-full overflow-hidden">
+            <div 
+              className="h-full bg-primary rounded-full transition-all"
+              style={{ width: `${Math.min(100, (state.total / freeDeliveryThreshold) * 100)}%` }}
+            />
+          </div>
+        </div>
+      ) : (
+        <div className="mb-4 p-3 bg-green-900/20 rounded-lg border border-green-800">
+          <p className="text-sm text-green-400">🎉 You've unlocked FREE Delivery!</p>
+        </div>
+      )}
+
       <ScrollArea className="flex-1 -mx-6 px-6">
         <div className="space-y-4">
           {state.items.map((item) => (
@@ -60,7 +83,7 @@ const CartSidebar = () => {
                   {item.product.name}
                 </h4>
                 <p className="text-primary font-semibold">
-                  ${item.product.price.toFixed(2)}
+                  {formatPrice(item.product.price)}
                 </p>
                 
                 <div className="flex items-center gap-2 mt-2">
@@ -103,21 +126,28 @@ const CartSidebar = () => {
         <div className="space-y-3">
           <div className="flex items-center justify-between text-sm">
             <span className="text-muted-foreground">Subtotal</span>
-            <span>${state.total.toFixed(2)}</span>
+            <span>{formatPrice(state.total)}</span>
           </div>
           <div className="flex items-center justify-between text-sm">
-            <span className="text-muted-foreground">Shipping</span>
-            <span className="text-primary">Free</span>
+            <span className="text-muted-foreground">Delivery</span>
+            <span className={state.total >= freeDeliveryThreshold ? 'text-green-400' : ''}>
+              {state.total >= freeDeliveryThreshold ? 'FREE' : '₹49'}
+            </span>
           </div>
           <Separator />
           <div className="flex items-center justify-between font-semibold">
             <span>Total</span>
-            <span className="text-lg gradient-text">${state.total.toFixed(2)}</span>
+            <span className="text-lg gradient-text">
+              {formatPrice(state.total + (state.total >= freeDeliveryThreshold ? 0 : 49))}
+            </span>
           </div>
         </div>
         <Button className="w-full mt-4 btn-primary">
-          Checkout
+          Proceed to Checkout
         </Button>
+        <p className="text-xs text-center text-muted-foreground mt-3">
+          UPI, Cards, Net Banking, COD Available
+        </p>
       </div>
     </div>
   );

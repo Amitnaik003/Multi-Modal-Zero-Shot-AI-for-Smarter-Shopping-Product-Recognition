@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ShoppingBag, Menu, X, User } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, User, MapPin } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/context/CartContext';
@@ -19,12 +19,27 @@ const Header = ({ onSearch, searchQuery }: HeaderProps) => {
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 glass-effect">
+      {/* Top Bar */}
+      <div className="bg-primary text-primary-foreground py-1">
+        <div className="container-custom flex items-center justify-between text-xs">
+          <div className="flex items-center gap-2">
+            <MapPin className="h-3 w-3" />
+            <span>Delivering across India 🇮🇳</span>
+          </div>
+          <div className="hidden sm:flex items-center gap-4">
+            <span>Toll Free: 1800-123-4567</span>
+            <span>•</span>
+            <span>Track Order</span>
+          </div>
+        </div>
+      </div>
+
       <div className="container-custom">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-2">
             <span className="font-display text-2xl lg:text-3xl font-bold gradient-text">
-              LUXE
+              BHARATKART
             </span>
           </Link>
 
@@ -34,7 +49,7 @@ const Header = ({ onSearch, searchQuery }: HeaderProps) => {
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
               <Input
                 type="text"
-                placeholder="Search 1000+ products..."
+                placeholder="Search for sarees, electronics, groceries..."
                 value={searchQuery}
                 onChange={(e) => onSearch(e.target.value)}
                 className="pl-10 bg-secondary/50 border-border/50 focus:border-primary"

@@ -3,6 +3,7 @@ import { Product } from '@/types/product';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/CartContext';
 import { Badge } from '@/components/ui/badge';
+import { formatPrice } from '@/data/products';
 
 interface ProductCardProps {
   product: Product;
@@ -29,7 +30,7 @@ const ProductCard = ({ product, onQuickView }: ProductCardProps) => {
         <div className="absolute top-3 left-3 flex flex-col gap-2">
           {discount > 0 && (
             <Badge className="bg-primary text-primary-foreground font-semibold">
-              -{discount}%
+              {discount}% OFF
             </Badge>
           )}
           {!product.inStock && (
@@ -74,18 +75,18 @@ const ProductCard = ({ product, onQuickView }: ProductCardProps) => {
           <Star className="h-4 w-4 fill-primary text-primary" />
           <span className="text-sm font-medium">{product.rating}</span>
           <span className="text-xs text-muted-foreground">
-            ({product.reviews})
+            ({product.reviews.toLocaleString('en-IN')})
           </span>
         </div>
 
         {/* Price */}
         <div className="flex items-center gap-2">
           <span className="text-lg font-bold text-primary">
-            ${product.price.toFixed(2)}
+            {formatPrice(product.price)}
           </span>
           {product.originalPrice && (
             <span className="text-sm text-muted-foreground line-through">
-              ${product.originalPrice.toFixed(2)}
+              {formatPrice(product.originalPrice)}
             </span>
           )}
         </div>

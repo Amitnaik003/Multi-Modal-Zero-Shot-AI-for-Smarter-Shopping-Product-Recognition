@@ -79,19 +79,19 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>LUXE - Premium E-Commerce | 1000+ Products</title>
+        <title>BharatKart - India's Premium Online Shopping | 1000+ Products</title>
         <meta
           name="description"
-          content="Discover luxury redefined. Shop 1000+ premium products across electronics, fashion, home, sports, beauty, and more. Free shipping on all orders."
+          content="Shop 1000+ authentic Indian products. From traditional sarees to modern electronics, find the best deals on fashion, home, beauty, and more. Free delivery on ₹499+. COD available."
         />
-        <meta name="keywords" content="e-commerce, luxury, premium products, online shopping, electronics, fashion" />
+        <meta name="keywords" content="online shopping india, indian products, sarees, kurta, electronics, grocery, home appliances, jewellery" />
       </Helmet>
 
       <div className="min-h-screen bg-background">
         <Header onSearch={setSearchQuery} searchQuery={searchQuery} />
 
         {/* Hero Section */}
-        <div className="pt-16 lg:pt-28">
+        <div className="pt-24 lg:pt-32">
           <HeroSection onShopNow={scrollToProducts} />
         </div>
 
@@ -103,7 +103,7 @@ const Index = () => {
               Our <span className="gradient-text">Collection</span>
             </h2>
             <p className="text-muted-foreground">
-              Browse {filteredProducts.length.toLocaleString()} amazing products
+              Browse {filteredProducts.length.toLocaleString('en-IN')} amazing products
             </p>
           </div>
 

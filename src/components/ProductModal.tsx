@@ -1,9 +1,10 @@
-import { X, Star, ShoppingCart, Minus, Plus } from 'lucide-react';
+import { X, Star, ShoppingCart, Minus, Plus, Truck, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
 import { Product } from '@/types/product';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useCart } from '@/context/CartContext';
+import { formatPrice } from '@/data/products';
 import {
   Dialog,
   DialogContent,
@@ -48,7 +49,7 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
             />
             {discount > 0 && (
               <Badge className="absolute top-4 left-4 bg-primary text-primary-foreground font-semibold">
-                -{discount}%
+                {discount}% OFF
               </Badge>
             )}
           </div>
@@ -80,29 +81,46 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
               </div>
               <span className="text-sm font-medium">{product.rating}</span>
               <span className="text-sm text-muted-foreground">
-                ({product.reviews} reviews)
+                ({product.reviews.toLocaleString('en-IN')} reviews)
               </span>
             </div>
 
             {/* Price */}
-            <div className="flex items-center gap-3 mb-6">
+            <div className="flex items-center gap-3 mb-4">
               <span className="text-3xl font-bold gradient-text">
-                ${product.price.toFixed(2)}
+                {formatPrice(product.price)}
               </span>
               {product.originalPrice && (
-                <span className="text-lg text-muted-foreground line-through">
-                  ${product.originalPrice.toFixed(2)}
-                </span>
+                <>
+                  <span className="text-lg text-muted-foreground line-through">
+                    {formatPrice(product.originalPrice)}
+                  </span>
+                  <Badge className="bg-green-600 text-white">
+                    Save {formatPrice(product.originalPrice - product.price)}
+                  </Badge>
+                </>
               )}
             </div>
 
             {/* Description */}
-            <p className="text-muted-foreground text-sm mb-6 flex-grow">
+            <p className="text-muted-foreground text-sm mb-4">
               {product.description}
             </p>
 
+            {/* Delivery Info */}
+            <div className="flex flex-col gap-2 mb-4 p-3 bg-secondary/30 rounded-lg">
+              <div className="flex items-center gap-2 text-sm">
+                <Truck className="h-4 w-4 text-primary" />
+                <span>Free Delivery on orders above ₹499</span>
+              </div>
+              <div className="flex items-center gap-2 text-sm">
+                <RotateCcw className="h-4 w-4 text-primary" />
+                <span>7 Days Easy Return Policy</span>
+              </div>
+            </div>
+
             {/* Stock Status */}
-            <div className="mb-6">
+            <div className="mb-4">
               {product.inStock ? (
                 <Badge variant="outline" className="border-green-500 text-green-500">
                   In Stock
@@ -115,7 +133,7 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
             </div>
 
             {/* Quantity & Add to Cart */}
-            <div className="space-y-4">
+            <div className="space-y-4 mt-auto">
               <div className="flex items-center gap-4">
                 <span className="text-sm font-medium">Quantity:</span>
                 <div className="flex items-center gap-2">
@@ -145,12 +163,12 @@ const ProductModal = ({ product, isOpen, onClose }: ProductModalProps) => {
                 disabled={!product.inStock}
               >
                 <ShoppingCart className="h-5 w-5" />
-                Add to Cart - ${(product.price * quantity).toFixed(2)}
+                Add to Cart - {formatPrice(product.price * quantity)}
               </Button>
             </div>
 
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 mt-6 pt-6 border-t border-border">
+            <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-border">
               {product.tags.map((tag) => (
                 <Badge key={tag} variant="secondary" className="text-xs">
                   {tag}

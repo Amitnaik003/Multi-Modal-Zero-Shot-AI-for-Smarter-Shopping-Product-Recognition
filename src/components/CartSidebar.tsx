@@ -5,7 +5,7 @@ import { SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Separator } from '@/components/ui/separator'; 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { formatPrice } from '@/data/products';
-
+ 
 const CartSidebar = () => {
   const { state, removeItem, updateQuantity, clearCart } = useCart();
 

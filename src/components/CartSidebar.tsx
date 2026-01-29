@@ -2,7 +2,7 @@ import { Minus, Plus, Trash2, ShoppingBag } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useCart } from '@/context/CartContext';
 import { SheetHeader, SheetTitle } from '@/components/ui/sheet';
-import { Separator } from '@/components/ui/separator';
+import { Separator } from '@/components/ui/separator'; 
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { formatPrice } from '@/data/products';
 

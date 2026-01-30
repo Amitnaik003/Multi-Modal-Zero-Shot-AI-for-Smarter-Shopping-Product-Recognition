@@ -1,19 +1,22 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, ShoppingBag, Menu, X, User, MapPin } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, User, MapPin, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useCart } from '@/context/CartContext';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import CartSidebar from './CartSidebar';
+import AIProductSearch from './AIProductSearch';
 import { categories } from '@/data/products';
+import { Product } from '@/types/product';
 
 interface HeaderProps {
   onSearch: (query: string) => void;
   searchQuery: string;
+  onAISearch?: (products: Product[], searchTerm: string) => void;
 }
 
-const Header = ({ onSearch, searchQuery }: HeaderProps) => {
+const Header = ({ onSearch, searchQuery, onAISearch }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { state } = useCart();
 
@@ -59,6 +62,11 @@ const Header = ({ onSearch, searchQuery }: HeaderProps) => {
 
           {/* Actions */}
           <div className="flex items-center gap-2 lg:gap-4">
+            {/* AI Search Button */}
+            {onAISearch && (
+              <AIProductSearch onProductsFound={onAISearch} />
+            )}
+
             {/* Mobile Search */}
             <Button variant="ghost" size="icon" className="md:hidden">
               <Search className="h-5 w-5" />

@@ -1,4 +1,4 @@
-import { useState, useMemo, useRef, useEffect } from 'react';
+import { useState, useMemo, useRef, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
@@ -10,7 +10,8 @@ import Footer from '@/components/Footer';
 import { allProducts, searchProducts, getProductsByCategory } from '@/data/products';
 import { Product, Category } from '@/types/product';
 import { Button } from '@/components/ui/button';
-import { ChevronLeft, ChevronRight, Package } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Package, Sparkles, X } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
 
 const PRODUCTS_PER_PAGE = 20;
 
@@ -20,12 +21,19 @@ const Index = () => {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [aiSearchResults, setAISearchResults] = useState<Product[] | null>(null);
+  const [aiSearchTerm, setAISearchTerm] = useState<string>('');
   const productsRef = useRef<HTMLDivElement>(null);
 
   const categoryParam = searchParams.get('category') as Category | null;
 
-  // Filter products based on search and category
+  // Filter products based on search, category, or AI results
   const filteredProducts = useMemo(() => {
+    // If we have AI search results, use those
+    if (aiSearchResults) {
+      return aiSearchResults;
+    }
+
     let products = allProducts;
 
     if (categoryParam) {
@@ -40,7 +48,7 @@ const Index = () => {
     }
 
     return products;
-  }, [categoryParam, searchQuery]);
+  }, [categoryParam, searchQuery, aiSearchResults]);
 
   // Pagination
   const totalPages = Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE);
@@ -52,15 +60,32 @@ const Index = () => {
   // Reset page when filters change
   useEffect(() => {
     setCurrentPage(1);
-  }, [categoryParam, searchQuery]);
+  }, [categoryParam, searchQuery, aiSearchResults]);
 
   const handleCategoryChange = (category: Category | null) => {
+    setAISearchResults(null); // Clear AI results when changing category
+    setAISearchTerm('');
     if (category) {
       setSearchParams({ category });
     } else {
       setSearchParams({});
     }
   };
+
+  const handleAISearch = useCallback((products: Product[], searchTerm: string) => {
+    setAISearchResults(products);
+    setAISearchTerm(searchTerm);
+    setSearchParams({}); // Clear category filter
+    setSearchQuery(''); // Clear text search
+    setTimeout(() => {
+      productsRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }, 100);
+  }, [setSearchParams]);
+
+  const clearAISearch = useCallback(() => {
+    setAISearchResults(null);
+    setAISearchTerm('');
+  }, []);
 
   const handleQuickView = (product: Product) => {
     setSelectedProduct(product);
@@ -79,16 +104,20 @@ const Index = () => {
   return (
     <>
       <Helmet>
-        <title>BharatKart - India's Premium Online Shopping | 1000+ Products</title>
+        <title>BharatKart - AI-Powered Smart Shopping | Multi-Modal Product Recognition</title>
         <meta
           name="description"
-          content="Shop 1000+ authentic Indian products. From traditional sarees to modern electronics, find the best deals on fashion, home, beauty, and more. Free delivery on ₹499+. COD available."
+          content="Experience AI-powered shopping with multi-modal zero-shot product recognition. Upload any product image and find similar items instantly. 1000+ authentic Indian products."
         />
-        <meta name="keywords" content="online shopping india, indian products, sarees, kurta, electronics, grocery, home appliances, jewellery" />
+        <meta name="keywords" content="ai shopping, product recognition, visual search, online shopping india, indian products, sarees, kurta, electronics" />
       </Helmet>
 
       <div className="min-h-screen bg-background">
-        <Header onSearch={setSearchQuery} searchQuery={searchQuery} />
+        <Header 
+          onSearch={setSearchQuery} 
+          searchQuery={searchQuery} 
+          onAISearch={handleAISearch}
+        />
 
         {/* Hero Section */}
         <div className="pt-24 lg:pt-32">
@@ -97,21 +126,59 @@ const Index = () => {
 
         {/* Products Section */}
         <main ref={productsRef} className="container-custom py-12">
+          {/* AI Search Banner */}
+          {aiSearchResults && (
+            <div className="mb-8 bg-gradient-to-r from-primary/10 to-amber-500/10 border border-primary/20 rounded-xl p-4 animate-in fade-in slide-in-from-top-4">
+              <div className="flex items-center justify-between flex-wrap gap-3">
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-primary/20 rounded-lg">
+                    <Sparkles className="h-5 w-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-medium">AI Product Recognition Results</p>
+                    <p className="text-sm text-muted-foreground">
+                      Showing {aiSearchResults.length} products matching "{aiSearchTerm}"
+                    </p>
+                  </div>
+                </div>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={clearAISearch}
+                  className="gap-1"
+                >
+                  <X className="h-4 w-4" />
+                  Clear AI Search
+                </Button>
+              </div>
+            </div>
+          )}
+
           {/* Section Header */}
           <div className="text-center mb-8">
             <h2 className="font-display text-3xl md:text-4xl font-bold mb-3">
-              Our <span className="gradient-text">Collection</span>
+              {aiSearchResults ? (
+                <>AI <span className="gradient-text">Search Results</span></>
+              ) : (
+                <>Our <span className="gradient-text">Collection</span></>
+              )}
             </h2>
             <p className="text-muted-foreground">
-              Browse {filteredProducts.length.toLocaleString('en-IN')} amazing products
+              {aiSearchResults ? (
+                `Found ${filteredProducts.length} similar products using AI recognition`
+              ) : (
+                `Browse ${filteredProducts.length.toLocaleString('en-IN')} amazing products`
+              )}
             </p>
           </div>
 
-          {/* Category Filter */}
-          <CategoryFilter
-            selectedCategory={categoryParam}
-            onCategoryChange={handleCategoryChange}
-          />
+          {/* Category Filter - Hide when showing AI results */}
+          {!aiSearchResults && (
+            <CategoryFilter
+              selectedCategory={categoryParam}
+              onCategoryChange={handleCategoryChange}
+            />
+          )}
 
           {/* Products Grid */}
           {paginatedProducts.length > 0 ? (
@@ -197,13 +264,17 @@ const Index = () => {
               <Package className="h-16 w-16 text-muted-foreground mx-auto mb-4" />
               <h3 className="font-display text-xl mb-2">No products found</h3>
               <p className="text-muted-foreground">
-                Try adjusting your search or filter criteria
+                {aiSearchResults 
+                  ? 'No matching products found for your image. Try a different image.'
+                  : 'Try adjusting your search or filter criteria'
+                }
               </p>
               <Button
                 variant="outline"
                 className="mt-4"
                 onClick={() => {
                   setSearchQuery('');
+                  clearAISearch();
                   handleCategoryChange(null);
                 }}
               >

@@ -269,12 +269,14 @@ const AIProductSearch = ({ onProductsFound }: AIProductSearchProps) => {
               <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
                 {/* Zero-Shot AI Badge - Indicates results from pre-trained model without specific training */}
                 <div className="flex items-center justify-center">
-                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary/20 to-amber-500/20 border border-primary/30 rounded-full">
-                    <Zap className="h-4 w-4 text-primary" />
-                    <span className="text-sm font-semibold bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary/20 via-amber-500/30 to-primary/20 border border-primary/40 rounded-full animate-pulse-glow relative overflow-hidden">
+                    {/* Shimmer overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent animate-shimmer bg-[length:200%_100%]" />
+                    <Zap className="h-4 w-4 text-primary animate-pulse relative z-10" />
+                    <span className="text-sm font-semibold bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent relative z-10">
                       Zero-Shot AI
                     </span>
-                    <span className="text-xs text-muted-foreground">• No training required</span>
+                    <span className="text-xs text-muted-foreground relative z-10">• No training required</span>
                   </div>
                 </div>
 

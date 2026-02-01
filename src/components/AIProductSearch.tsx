@@ -13,7 +13,7 @@
  */
 
 import { useState, useRef, useCallback } from 'react';
-import { Camera, Upload, Sparkles, X, Search, Loader2, ImageIcon } from 'lucide-react';
+import { Camera, Upload, Sparkles, X, Search, Loader2, ImageIcon, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Badge } from '@/components/ui/badge';
@@ -267,6 +267,17 @@ const AIProductSearch = ({ onProductsFound }: AIProductSearchProps) => {
             {/* Recognition Result */}
             {recognitionResult && (
               <div className="space-y-4 animate-in fade-in slide-in-from-bottom-4">
+                {/* Zero-Shot AI Badge - Indicates results from pre-trained model without specific training */}
+                <div className="flex items-center justify-center">
+                  <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-primary/20 to-amber-500/20 border border-primary/30 rounded-full">
+                    <Zap className="h-4 w-4 text-primary" />
+                    <span className="text-sm font-semibold bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent">
+                      Zero-Shot AI
+                    </span>
+                    <span className="text-xs text-muted-foreground">• No training required</span>
+                  </div>
+                </div>
+
                 {recognitionResult.identified ? (
                   <>
                     <div className="bg-primary/5 border border-primary/20 rounded-xl p-4">

@@ -1,3 +1,17 @@
+/**
+ * Zero-Shot AI Product Search Component
+ * 
+ * This component implements ZERO-SHOT LEARNING for visual product recognition.
+ * 
+ * ZERO-SHOT CONCEPT:
+ * - The AI model identifies products WITHOUT being trained on our catalog
+ * - No fine-tuning or domain-specific training data is used
+ * - The model relies purely on pre-trained general knowledge
+ * - Products are classified "out of the box" based on visual features
+ * 
+ * Flow: Upload Image → AI Recognition (Zero-Shot) → Search Catalog
+ */
+
 import { useState, useRef, useCallback } from 'react';
 import { Camera, Upload, Sparkles, X, Search, Loader2, ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -59,6 +73,11 @@ const AIProductSearch = ({ onProductsFound }: AIProductSearchProps) => {
     }
   }, [toast]);
 
+  /**
+   * Zero-Shot Image Processing
+   * Sends image to AI for recognition WITHOUT any training examples.
+   * The AI uses only its pre-trained knowledge to identify the product.
+   */
   const processImage = useCallback(async () => {
     if (!previewImage) return;
 
@@ -66,6 +85,7 @@ const AIProductSearch = ({ onProductsFound }: AIProductSearchProps) => {
     setRecognitionResult(null);
 
     try {
+      // Zero-shot inference: No examples provided, pure model knowledge
       const { data, error } = await supabase.functions.invoke('recognize-product', {
         body: { imageBase64: previewImage }
       });

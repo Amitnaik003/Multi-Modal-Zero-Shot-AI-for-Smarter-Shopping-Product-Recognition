@@ -1,3 +1,16 @@
+/**
+ * Zero-Shot Product Recognition Edge Function
+ * 
+ * This function implements ZERO-SHOT LEARNING for product recognition.
+ * Zero-shot means the AI model identifies products WITHOUT:
+ * - Being trained on our specific product catalog
+ * - Fine-tuning on domain-specific data
+ * - Few-shot examples in the prompt
+ * 
+ * The model uses its pre-trained general knowledge to classify
+ * and identify products from images "out of the box".
+ */
+
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
@@ -39,10 +52,15 @@ serve(async (req) => {
       },
       body: JSON.stringify({
         model: 'google/gemini-2.5-flash',
+        // ZERO-SHOT CLASSIFICATION: No training examples provided
+        // The model uses only its pre-trained knowledge to identify products
         messages: [
           {
             role: 'system',
             content: `You are an expert product recognition AI for an Indian e-commerce platform called BharatKart. 
+
+[ZERO-SHOT MODE]: You must identify products using ONLY your pre-trained knowledge.
+No specific product examples or training data are provided - classify based on general visual understanding.
             
 Your task is to analyze images and identify products, returning structured data for shopping searches.
 
